@@ -1,101 +1,34 @@
-## Installation Guide
-#### Step 1: Download the latest Release
-Make sure you download the latest [release][] for your platform and place it in a directory on your `$PATH`.
+Git Tool is a developer productivity toolset designed to enable command line developers to more quickly manage
+and interact with their various repositories. It is written in Go and supports command completion in most common
+shells.
 
-#### Step 2: Ensure that you can run `git-tool`
+## Features
+ - **Quickly open repositories** whether they are already cloned locally or not, using your favourite Git services and a concise folder structure.
+ - **Launch applications** within the context of your repositories quickly and consistently.
+ - **Weekly scratchpads** to help organize random work and doodles with minimal effort.
+ - **Aliases** to make opening your most common repositories as quick as possible.
+ - **Fast autocompletion** on all platforms with support for "sequence search" (`ssgt` matches `SierraSoftworks/git-tool`) as found in Sublime and VSCode.
 
-```
-λ git-tool --version
-gt version 1.2.13+1
-```
-
-#### Step 3: Configure your Installation
-Add a `git-config.yml` file somewhere and fill it in with the following (modifying your directory to match your chosen development folder).
-
-```yaml
----
-directory: /home/bpannell/dev
-services:
-  - domain: github.com
-    website: "https://{{ .Service.Domain }}/{{ .Repo.FullName }}"
-    httpUrl: "https://{{ .Service.Domain }}/{{ .Repo.FullName }}.git"
-    gitUrl: "git@{{ .Service.Domain }}:{{ .Repo.FullName }}.git"
-    default: true
-    pattern: "*/*"
-apps:
-  - name: shell
-    command: bash
-    default: true
-  - name: code
-    command: code
-    args:
-      - .
-```
-
-Then update your environment to inform `git-tool` of your config file. While you're at it, enable autocomplete.
-
-##### Windows
-```powershell
-notepad $PROFILE.CurrentUserAllHosts
-```
-
-Then add the following and save.
+## Example
 
 ```powershell
-# The path to your git-tool config file.
-$env:GITTOOL_CONFIG = "C:\dev\git-tool.yml"
+# Open the sierrasoftworks/git-tool repo in your default app (bash by default)
+# This will clone the repo automatically if you don't have it yet.
+gt o sierrasoftworks/git-tool
 
-# This adds an alias for Git-Tool so you can simply type "gt"
-New-Alias -Name gt -Value "git-tool.exe"
+# Open the github.com/sierrasoftworks/git-tool repo in VS Code (if listed in your config)
+gt o code github.com/sierrasoftworks/git-tool
 
-# This sets up autocomplete support for git-tool and "gt"
-Register-ArgumentCompleter -CommandName gt, git-tool, git-tool.exe -ScriptBlock {
-    param([string]$commandName, [string]$wordToComplete, [int]$cursorPosition)
+# Create a new repository and instruct GitHub to create the repo as well, if you
+# have permission to do so.
+gt new github.com/sierrasoftworks/demo-repo
 
-    git-tool.exe complete --position $cursorPosition "$wordToComplete" | ForEach-Object {
-        [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
-    }
-} -Native
-```
+# Show info about the repository in your current directory
+gt i
 
-##### Linux
-```bash
-vi ~/.bashrc
-```
+# Show information about a specific repository
+gt i dev.azure.com/sierrasoftworks/opensource/git-tool
 
-Then add the following:
-
-```bash
-#! /bin/bash
-
-_gittool_bash_autocomplete() {
-    local word=${COMP_WORDS[COMP_CWORD]}
-
-    local completions
-    completions="$(git-tool complete --position "${COMP_POINT}" "${COMP_LINE}" 2>/dev/null)"
-    if [ $? -ne 0 ]; then
-        completions=""
-    fi
-
-    COMPREPLY=( $(compgen -W "$completions" -- "$word") )
-}
-
-complete -F _gittool_bash_autocomplete gt git-tool
-```
-
-##### MacOS
-```zsh
-vi ~/.zshrc
-```
-
-Then add the following:
-
-```zsh
-_gittool_zsh_autocomplete() {
-  local completions=("$(git-tool complete "$words")")
-
-  reply=( "${(ps:\n:)completions}" )
-}
-
-compdef _gittool_zsh_autocomplete gt git-tool
+# Open your shell in the current week's scratch directory
+gt s
 ```
