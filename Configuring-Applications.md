@@ -1,0 +1,64 @@
+Git Tool has the ability to launch applications within the context of your repositories. This is useful when you want to
+quickly open a shell or your favourite editor and start working, however you can also add a wide range of other applications
+there.
+
+## Example Application Configurations
+#### Admin PowerShell on Windows
+```yaml
+apps:
+  - name: admin
+    command: powershell.exe
+    args:
+      - "Start-Process"
+      - "powershell.exe"
+      - "-Verb runas"
+      - "-ArgumentList"
+      - "@('-NoExit', '-Command', 'Set-Location ''{{ .Target.Path }}''')"
+```
+
+#### Visual Studio Code
+
+##### Linux/MacOS
+```yaml
+apps:
+  - name: code
+    command: code
+    args:
+      - .
+```
+
+##### Windows
+```yaml
+apps:
+  - name: code
+    command: code.cmd
+    args:
+      - .
+```
+
+##### Linux/MacOS (Insiders Edition)
+```yaml
+apps:
+  - name: code-insiders
+    command: code-insiders
+    args:
+      - .
+```
+
+##### Windows (Insiders Edition)
+```yaml
+apps:
+  - name: code-insiders
+    command: code-insiders.cmd
+    args:
+      - .
+```
+
+#### Windows Explorer
+```yaml
+apps:
+  - name: explorer
+    command: explorer.exe
+    args:
+      - .
+```
