@@ -3,6 +3,17 @@ Git Tool has been written to support a wide range of Git servers and allows you 
 This enables you to interact with most common hosted Git services as well as your own on-premise ones.
 
 ## Example Services
+
+#### GitHub
+```yaml
+services:
+  - domain: github.com
+    website: "https://{{ .Service.Domain }}/{{ .Repo.FullName }}"
+    httpUrl: "https://{{ .Service.Domain }}/{{ .Repo.FullName }}.git"
+    gitUrl: "git@{{ .Service.Domain }}:{{ .Repo.FullName }}.git"
+    pattern: "*/*"
+```
+
 #### Azure DevOps
 ```yaml
 services:
