@@ -3,7 +3,37 @@ quickly open a shell or your favourite editor and start working, however you can
 there.
 
 ## Example Application Configurations
-#### Admin PowerShell on Windows
+
+#### Bash
+```yaml
+apps:
+  - name: bash
+    command: bash
+```
+#### zsh
+```yaml
+apps:
+  - name: zsh
+    command: zsh
+```
+
+#### PowerShell
+
+##### Windows
+```yaml
+apps:
+  - name: shell
+    command: powershell.exe
+```
+
+##### Linux/MacOS
+```yaml
+apps:
+  - name: shell
+    command: pwsh
+```
+
+##### Windows (Admin)
 ```yaml
 apps:
   - name: admin
