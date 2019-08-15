@@ -21,7 +21,7 @@ features:
   create_remote: false
 ```
 
-#### HTTP Transport
+#### HTTP Transport (default: `false`)
 By default Git Tool uses the SSH transport for `git` with URLs like `git@github.com:sierrasoftworks/git-tool.git`. In some situations, particularly those where you wish to run without authentication, you may prefer to use Git's HTTP transport.
 
 Git Tool allows you to switch to the HTTP transport for all `clone` and `init` operations with the following setting.
