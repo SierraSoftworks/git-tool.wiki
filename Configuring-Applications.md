@@ -92,3 +92,18 @@ apps:
     args:
       - .
 ```
+
+#### Visual Studio PowerShell Command Prompt
+If you wish to launch the Visual Studio PowerShell command prompt, you can use the following.
+Remember to adjust the path to your Visual Studio instance and you may need to get an `InstanceId` from
+your existing `Developer PowerShell for VS 2019` shortcut.
+
+```yaml
+apps:
+  - name: vs
+    command: powershell.exe
+    args:
+      - "-NoExit"
+      - "-Command"
+      - "& { Import-Module 'C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Enterprise\\Common7\\Tools\\vsdevshell\\Microsoft.VisualStudio.DevShell.dll'; Enter-VsDevShell -InstanceId 14d81253; cd '{{ .Target.Path }}' }"
+```
