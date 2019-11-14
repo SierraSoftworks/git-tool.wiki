@@ -95,8 +95,11 @@ apps:
 
 #### Visual Studio PowerShell Command Prompt
 If you wish to launch the Visual Studio PowerShell command prompt, you can use the following.
-Remember to adjust the path to your Visual Studio instance and you may need to get an `InstanceId` from
-your existing `Developer PowerShell for VS 2019` shortcut.
+You will need to install the `VSSetup` module before you can use this command, to do so run
+
+```
+Install-Module VSSetup -Scope CurrentUser
+```
 
 ```yaml
 apps:
@@ -105,5 +108,5 @@ apps:
     args:
       - "-NoExit"
       - "-Command"
-      - "& { Import-Module 'C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Enterprise\\Common7\\Tools\\vsdevshell\\Microsoft.VisualStudio.DevShell.dll'; Enter-VsDevShell -InstanceId 14d81253; cd '{{ .Target.Path }}' }"
+      - "& { Import-Module VSSetup; $vs = Get-VSSetupInstance | Select-VSSetupInstance -Latest; Import-Module (Join-Path $vs.InstallationPath '\\Common7\\Tools\\Microsoft.VisualStudio.DevShell.dll'); Enter-VsDevShell -VsInstallPath $vs.InstallationPath -StartInPath '{{ .Target.Path }}' }"
 ```
