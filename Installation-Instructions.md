@@ -61,8 +61,9 @@ Then add the following:
 
 ```bash
 # ~/.bashrc
+export GITTOOL_CONFIG="/home/MY_USER/.config/git-tool.yml"
 alias gt="git-tool"
-eval "$(git-ignore shell-init bash)"
+eval "$(git-tool shell-init bash)"
 ```
 
 ##### MacOS
@@ -73,8 +74,9 @@ vi ~/.zshrc
 Then add the following:
 
 ```zsh
+export GITTOOL_CONFIG="/home/MY_USER/.config/git-tool.yml"
 alias gt="git-tool"
-eval "$(git-ignore shell-init zsh)"
+eval "$(git-tool shell-init zsh)"
 ```
 
 [release]: https://github.com/SierraSoftworks/git-tool/releases
